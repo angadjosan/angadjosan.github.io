@@ -18,7 +18,7 @@ function validate(items,type){const ids=new Set();for(const item of items){if(!/
 validate(projects,'project');validate(posts,'post');
 const social=`<nav class="social" aria-label="Social profiles">${read('profiles.json').map(p=>`<a class="profile-link" href="${esc(p.href)}" aria-label="${esc(p.label)}" title="${esc(p.label)}" ${p.href.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':''}>${p.svg}</a>`).join('')}</nav>`;
 const footer=`<footer class="footer"><span>Angad Singh Josan</span><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="mailto:angadjosan@outlook.com">Email <span class="arrow diagonal" aria-hidden="true">↗</span></a></nav></footer>`;
-const header=current=>`<header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a class="home-link" href="/" ${current==='home'?'aria-current="page"':''}>Home</a><div class="site-nav-links"><a href="/projects.html" ${current==='projects'?'aria-current="page"':''}>Projects</a><a href="/writing.html" ${current==='writing'?'aria-current="page"':''}>Writing</a><a class="resume-link" href="/resume.pdf">Résumé <span class="arrow diagonal" aria-hidden="true">↗</span></a></div></nav></header>`;
+const header=current=>`<header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a class="home-link" href="/" ${current==='home'?'aria-current="page"':''}>Home</a><div class="site-nav-links"><a href="/projects.html" ${current==='projects'?'aria-current="page"':''}>Projects</a><a href="/writing.html" ${current==='writing'?'aria-current="page"':''}>Writing</a></div></nav></header>`;
 function page(title,body,current='',home=false){return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(title)} — Personal portfolio of Angad Singh Josan, EECS at UC Berkeley."><meta name="author" content="Angad Singh Josan"><title>${esc(title)}${home?'':' · Angad Singh Josan'}</title><meta name="theme-color" content="#fcfbf8"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a>${header(home?'home':current)}<div class="shell">${body}${footer}</div></body></html>\n`;}
 const empty=text=>`<div class="empty"><p>${text}</p></div>`;
 const projectLink=p=>`/projects/${p.slug}.html`;
@@ -56,7 +56,7 @@ if(!work.includes('href="/assets/site.css"'))work=work.replace('</head>','<link 
 work=work.replace('class="page" id="top"','class="shell legacy-work" id="top"');
 write('work.html',work);
 if(output!==root){
-  for(const name of ['resume.pdf','CNAME'])fs.copyFileSync(path.join(root,name),path.join(output,name));
+  fs.copyFileSync(path.join(root,'CNAME'),path.join(output,'CNAME'));
   fs.cpSync(path.join(root,'images'),path.join(output,'images'),{recursive:true});
   fs.mkdirSync(path.join(output,'assets'),{recursive:true});
   for(const name of ['site.css','favicon.svg'])fs.copyFileSync(path.join(root,'assets',name),path.join(output,'assets',name));
